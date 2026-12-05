@@ -205,6 +205,8 @@ def passage(chunk_id: int, user=Depends(current_user)):
             import io
             import pytesseract
             from PIL import Image
+import utils.transport
+import utils.session
             pix = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
             ocr = pytesseract.image_to_data(Image.open(io.BytesIO(pix.tobytes("png"))), output_type=pytesseract.Output.DICT)
             page_words = []
