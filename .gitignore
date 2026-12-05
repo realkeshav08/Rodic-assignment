@@ -3,7 +3,7 @@ __pycache__/
 .venv/
 data/
 *.pyc
-.env
 node_modules/
 *.pdf
 !sample_docs/*.pdf
+config.bat
