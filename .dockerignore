@@ -1,0 +1,10 @@
+.venv
+node_modules
+data
+.git
+.pytest_cache
+__pycache__
+*.pyc
+Roadwise_Assignment3.pptx
+Full Stack Developer Case Study Assignment.pdf
+.env

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Roadwise — Project documents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-mark" viewBox="0 0 32 32"><path d="M7 26V9.5c0-2.5 2-4.5 4.5-4.5h9C23 5 25 7 25 9.5V26M12 26V11m8 15V11M7 26h18"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.3 4.3"/></symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-5.5a7.5 7.5 0 1 1 17-4Z"/><path d="M7 10h10M7 13.5h6"/></symbol>
+    <symbol id="icon-files" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5V8h4M9 12h6M9 15.5h6"/></symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L8 8m4-4 4 4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="icon-feedback" viewBox="0 0 24 24"><path d="M4 4.5h16v12H9l-5 4v-16Z"/><path d="M8 9h8M8 12.5h5"/></symbol>
+    <symbol id="icon-logout" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4m4-4H9"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M12 5h7v7M19 5l-9 9M19 15v3a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 9a7 7 0 0 1 12-2l2 5M4 12l2 5a7 7 0 0 0 12-2"/></symbol>
+  </svg>
+
+  <div id="login" class="login-shell">
+    <div class="login-content">
+      <div class="brand brand-login"><svg class="brand-mark"><use href="#icon-mark"/></svg><span>Roadwise</span></div>
+      <main class="login-main">
+        <h1>Sign in</h1>
+        <p>Access project documents and answers for your assigned packages.</p>
+        <form id="login-form" class="login-form">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" required autofocus>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button class="button button-primary login-submit" type="submit">Continue <svg class="icon"><use href="#icon-arrow"/></svg></button>
+          <p id="login-error" class="form-error" role="alert" aria-live="polite"></p>
+        </form>
+        <div class="demo-access">
+          <div class="demo-heading"><span>Demo access</span><span>All accounts: Demo123!</span></div>
+          <div class="demo-account-list">
+            <button type="button" data-user="engineer1"><span>Engineer · PKG-1</span><span>engineer1</span></button>
+            <button type="button" data-user="engineer2"><span>Engineer · PKG-2</span><span>engineer2</span></button>
+            <button type="button" data-user="engineer3"><span>Engineer · PKG-3</span><span>engineer3</span></button>
+            <button type="button" data-user="head"><span>Head office</span><span>head</span></button>
+            <button type="button" data-user="admin"><span>Administrator</span><span>admin</span></button>
+          </div>
+        </div>
+      </main>
+      <div class="login-footer">Roadwise · Project intelligence</div>
+    </div>
+  </div>
+
+  <div id="workspace" class="workspace hidden">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand brand-sidebar"><svg class="brand-mark"><use href="#icon-mark"/></svg><span>Roadwise</span></div>
+      <nav class="sidebar-nav" aria-label="Workspace">
+        <button type="button" class="nav active" data-view="chat" aria-current="page"><svg class="icon"><use href="#icon-message"/></svg><span>Ask documents</span></button>
+        <button type="button" class="nav" data-view="library"><svg class="icon"><use href="#icon-files"/></svg><span>Document library</span></button>
+        <button type="button" class="nav admin-only hidden" data-view="upload"><svg class="icon"><use href="#icon-upload"/></svg><span>Upload & index</span></button>
+        <button type="button" class="nav admin-only hidden" data-view="feedback"><svg class="icon"><use href="#icon-feedback"/></svg><span>Feedback</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="account"><span class="avatar" id="initials">E</span><span class="account-details"><strong id="who">Engineer</strong><small id="role">PKG-1</small></span><button id="logout" class="icon-button" type="button" aria-label="Sign out" title="Sign out"><svg class="icon"><use href="#icon-logout"/></svg></button></div>
+      </div>
+    </aside>
+
+    <div class="workspace-body">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Project intelligence</span><span class="breadcrumb-slash">/</span><strong id="view-name">Ask documents</strong></div>
+        <div class="top-right"><span class="connection"><span class="status-dot"></span>Knowledge base connected</span><span id="top-user" class="top-role">Engineer</span></div>
+      </header>
+
+      <main class="main" id="main-content">
+        <section id="chat-view" class="view chat-view" aria-labelledby="chat-title">
+          <div class="chat-primary">
+          <div class="chat-content">
+            <div class="page-heading chat-heading"><div><h1 id="chat-title">Ask documents</h1><p>Find answers grounded in project records, with citations you can inspect.</p></div><button id="new-chat" type="button" class="button button-secondary"><svg class="icon"><use href="#icon-plus"/></svg>New conversation</button></div>
+            <div class="chat-toolbar"><label for="as-on">As on date <span class="optional">(optional)</span></label><input type="date" id="as-on"><span>Only documents effective on this date will be considered.</span></div>
+            <div class="conversation" id="conversation" aria-live="polite">
+              <div class="suggestions"><h2>Try a question</h2><div class="suggestion-list">
+                <button type="button" data-question="What is the amended density testing frequency in clause 4.12.3?">What changed in clause 4.12.3?<svg class="icon"><use href="#icon-arrow"/></svg></button>
+                <button type="button" data-question="What is the field density test frequency for WMM in the table?">What is the WMM field density test frequency?<svg class="icon"><use href="#icon-arrow"/></svg></button>
+                <button type="button" data-question="What does clause 13.3 require for variation orders?">What does clause 13.3 require for variation orders?<svg class="icon"><use href="#icon-arrow"/></svg></button>
+              </div></div>
+            </div>
+          </div>
+          <div class="composer-wrap"><form id="ask-form" class="composer"><label for="question" class="visually-hidden">Ask a question</label><input id="question" placeholder="Ask about a clause, specification, or site instruction" autocomplete="off" required><button type="submit" class="button button-primary send-button" aria-label="Send question"><svg class="icon"><use href="#icon-arrow"/></svg></button></form><p>Answers use your permitted sources. Check the original PDF for consequential decisions.</p></div>
+          </div>
+          <aside class="reference-panel" aria-labelledby="reference-title">
+            <div class="reference-heading"><h2 id="reference-title">Recent documents</h2><button id="reference-library" type="button">View library <svg class="icon"><use href="#icon-arrow"/></svg></button></div>
+            <div id="reference-content" class="reference-content" aria-live="polite"><p class="reference-empty">Loading your documents…</p></div>
+          </aside>
+        </section>
+
+        <section id="library-view" class="view hidden" aria-labelledby="library-title">
+          <div class="page-heading"><div><h1 id="library-title">Document library <span class="heading-count" id="doc-count">0 documents</span></h1><p>Browse the documents available to your account.</p></div></div>
+          <div class="library-toolbar"><label class="search-field" for="doc-search"><svg class="icon"><use href="#icon-search"/></svg><span class="visually-hidden">Search documents</span><input id="doc-search" type="search" placeholder="Search documents by name" autocomplete="off"></label><label class="select-field">Category<select id="doc-category"><option value="all">All categories</option></select></label><label class="select-field">Sort by<select id="doc-sort"><option value="effective-desc">Effective date · newest</option><option value="effective-asc">Effective date · oldest</option><option value="title-asc">Name · A to Z</option><option value="title-desc">Name · Z to A</option></select></label></div>
+          <div class="table-wrap"><table class="data-table document-table"><thead><tr><th scope="col">Document name</th><th scope="col">Category</th><th scope="col">Scope</th><th scope="col">Effective date</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Action</span></th></tr></thead><tbody id="docs-list"><tr><td colspan="7" class="table-message">Loading documents…</td></tr></tbody></table></div>
+        </section>
+
+        <section id="upload-view" class="view hidden" aria-labelledby="upload-title">
+          <div class="page-heading"><div><h1 id="upload-title">Upload & index</h1><p>Add project PDFs or replace a document by reusing its document ID.</p></div></div>
+          <div class="section-block upload-section"><h2>Document details</h2><form id="upload-form" class="upload-form"><div class="form-grid">
+            <div class="field"><label for="upload-title-input">Document title</label><input id="upload-title-input" name="title" required placeholder="e.g. Circular 13 — Pavement update"></div>
+            <div class="field"><label for="logical-id">Document ID</label><input id="logical-id" name="logical_id" required placeholder="e.g. circular-13"><small>Reuse an ID to replace its previous version.</small></div>
+            <div class="field"><label for="document-type">Category</label><select id="document-type" name="kind"><option value="specification">Technical specification</option><option value="contract">Contract</option><option value="manual">Manual</option><option value="circular">Circular</option><option value="minutes">Meeting minutes</option><option value="other">Other</option></select></div>
+            <div class="field"><label for="document-package">Scope</label><input id="document-package" name="package" list="package-suggestions" value="all" required placeholder="all or package ID"><datalist id="package-suggestions"><option value="all"><option value="PKG-1"><option value="PKG-2"><option value="PKG-3"></datalist><small>Use “all” for a project-wide document.</small></div>
+            <div class="field"><label for="issue-date">Issue date</label><input id="issue-date" type="date" name="issue_date" required></div>
+            <div class="field"><label for="effective-date">Effective date</label><input id="effective-date" type="date" name="effective_date" required></div>
+            <div class="field circular-field hidden"><label for="amends-id">Amends document ID</label><input id="amends-id" name="amends_logical_id" placeholder="e.g. spec"></div>
+            <div class="field circular-field hidden"><label for="amends-clause">Amends clause</label><input id="amends-clause" name="amends_clause" placeholder="e.g. 4.12.3"></div>
+          </div><div class="file-row"><label for="upload-file">PDF file <span class="optional">(up to 25 MB)</span></label><input id="upload-file" type="file" name="file" accept="application/pdf,.pdf" required></div><div class="form-actions"><button class="button button-primary" type="submit"><svg class="icon"><use href="#icon-upload"/></svg>Upload document</button><span id="upload-status" class="form-status" role="status" aria-live="polite"></span></div></form></div>
+          <div class="section-block"><div class="section-heading"><div><h2>Engineer access</h2><p>Comma-separate package IDs to set what each engineer can search.</p></div></div><div id="users-list" class="user-list"><p class="muted">Loading engineers…</p></div></div>
+          <div class="section-block"><div class="section-heading"><div><h2>Indexing status</h2><p>New documents are indexed in the background.</p></div><button id="refresh-docs" class="button button-secondary" type="button"><svg class="icon"><use href="#icon-refresh"/></svg>Refresh</button></div><div class="table-wrap"><table class="data-table document-table"><thead><tr><th scope="col">Document name</th><th scope="col">Category</th><th scope="col">Scope</th><th scope="col">Effective date</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Action</span></th></tr></thead><tbody id="upload-list"><tr><td colspan="7" class="table-message">Loading documents…</td></tr></tbody></table></div></div>
+        </section>
+
+        <section id="feedback-view" class="view hidden" aria-labelledby="feedback-title"><div class="page-heading"><div><h1 id="feedback-title">Feedback</h1><p>Review comments submitted on document answers.</p></div></div><div class="table-wrap"><table class="data-table feedback-table"><thead><tr><th scope="col">Rating</th><th scope="col">User</th><th scope="col">Comment</th><th scope="col">Answer excerpt</th><th scope="col">Received</th></tr></thead><tbody id="feedback-list"><tr><td colspan="5" class="table-message">Loading feedback…</td></tr></tbody></table></div></section>
+      </main>
+    </div>
+  </div>
+
+  <div id="viewer" class="viewer hidden" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+    <div class="viewer-top"><div><span id="viewer-sub">Source passage</span><h2 id="viewer-title"></h2></div><button id="close-viewer" class="icon-button" type="button" aria-label="Close document viewer"><svg class="icon"><use href="#icon-close"/></svg></button></div>
+    <p id="viewer-error" class="viewer-error hidden" role="alert"></p>
+    <div class="viewer-body"><div class="page-area"><div class="page-frame"><img id="page-image" alt="Cited PDF page"><div id="highlights" aria-hidden="true"></div></div></div><aside class="passage-aside"><h3>Retrieved passage</h3><p id="passage-text"></p><a id="original-pdf" class="text-link" target="_blank" rel="noopener">Open original PDF <svg class="icon"><use href="#icon-external"/></svg></a></aside></div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
